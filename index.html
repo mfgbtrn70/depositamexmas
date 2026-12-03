@@ -478,6 +478,8 @@ html body.coarse #lvlOv .row>.col{margin-right:12vw!important;max-width:62vw!imp
 html body.coarse #titleOv .row>.col{margin-left:max(7vw, env(safe-area-inset-left,0px))}
 html body.coarse #titleOv .chars{margin-right:calc(var(--u)*45 + env(safe-area-inset-right,0px))!important}
 </style>
+<script>window.goatcounter={no_onload:true};</script>
+<script data-goatcounter="https://mariogindro.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
 
@@ -1967,5 +1969,36 @@ else if(ios){go.textContent='Abrir en Safari';go.href='x-safari-https://'+url;do
   const h=document.createElement('p');h.className='t2';h.textContent='Si no se abre: toca ··· arriba y elige «Abrir en el navegador».';go.after(h)}
 else{go.hidden=true}
 el.hidden=false;document.getElementById('iabStay').addEventListener('click',()=>{el.hidden=true})})();
-</script></body>
+</script><script>
+/* ---- statistiche GoatCounter: solo sul sito pubblico ---- */
+(()=>{const ON=/github\.io$/.test(location.hostname);const q=[];
+ const send=(path,title,ev)=>{if(!ON)return;const go=()=>{try{window.goatcounter.count({path,title:title||path,event:!!ev})}catch(_){}};
+   if(window.goatcounter&&window.goatcounter.count)go();else q.push(go)};
+ const flush=()=>{if(window.goatcounter&&window.goatcounter.count){while(q.length)q.shift()()}else setTimeout(flush,800)};flush();
+ const ev=(n)=>send(n,n,true);
+ send(location.pathname,document.title,false); // visita
+ const iab=/Instagram|FBAN|FBAV|FB_IAB|FBIOS|Messenger|Threads|TikTok/i.test(navigator.userAgent);
+ if(iab)ev('aperto-in-instagram');
+ const once={};
+ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('a,button');if(!t)return;
+   const id=t.id||'',h=t.getAttribute('href')||'';
+   const scr=['titleOv','lvlOv','endOv','bigOv','rotate'].find(o=>{const el=document.getElementById(o);return el&&!el.hidden&&el.contains(t)})||'';
+   const where={titleOv:'inizio',lvlOv:'livello',endOv:'fine',bigOv:'tarjeta',rotate:'pausa'}[scr]||'';
+   if(id==='startBtn')ev('jugar');
+   else if(id==='lvBtn'){const m=(t.textContent||'').match(/\d+/);ev('livello-'+(m?m[0]:'1'))}
+   else if(id==='againBtn')ev('gioca-ancora');
+   else if(id==='cardBtn'||id==='shareBtn')ev('apre-tarjeta');
+   else if(id==='bigSave')ev('tarjeta-guardar');
+   else if(id==='bigShare')ev('tarjeta-compartir');
+   else if(id==='iabGo')ev('instagram-apre-chrome');
+   else if(id==='iabStay')ev('instagram-resta');
+   else if(/spotify\.com/.test(h))ev('spotify'+(where?'-'+where:''));
+   else if(/youtube\.com|youtu\.be/.test(h))ev('youtube'+(where?'-'+where:''));
+ },true);
+ const end=document.getElementById('endOv');
+ if(end)new MutationObserver(()=>{if(end.hidden)return;const k=(document.getElementById('endKicker')||{}).textContent||'';
+   const m=k.match(/Nivel (\d+)/);ev(m?'fine-perso-livello-'+m[1]:'fine-vinto')}).observe(end,{attributes:true,attributeFilter:['hidden']});
+})();
+</script>
+</body>
 </html>
