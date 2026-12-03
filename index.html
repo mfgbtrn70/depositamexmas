@@ -1879,7 +1879,7 @@ $('homeBtn').addEventListener('click',()=>{running=false;clearTimeout(endTimer);
 $('shareBtn').addEventListener('click',shareCard);
 $('bigSave').addEventListener('click',()=>{try{if(!cardBlob)return;const u=URL.createObjectURL(cardBlob),a=document.createElement('a');a.href=u;a.download='depositame_xmas.jpg';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}catch(_){}});
 $('bigShare').addEventListener('click',async()=>{try{const f=new File([cardBlob],'depositame.jpg',{type:'image/jpeg'});await navigator.share({files:[f],text:'¡Deposítame! XMAS de @gindro_oficial. ¿Me superas? '+location.origin+location.pathname})}catch(_){}});
-(()=>{let ok=false;try{ok=!!(navigator.canShare&&navigator.canShare({files:[new File(['x'],'x.jpg',{type:'image/jpeg'})]}))}catch(_){}
+(()=>{let ok=false;try{ok=!!(navigator.canShare&&navigator.canShare({files:[new File(['x'],'x.jpg',{type:'image/jpeg'})]}))}catch(_){}if(!matchMedia('(pointer:coarse)').matches)ok=false;
   if(!ok){$('bigShare').hidden=true;const p=document.querySelector('#bigOv .bigtxt p');if(p)p.innerHTML='Guárdala y súbela a tus historias con <b>@gindro_oficial</b>'}})();
 $('cardBtn').addEventListener('click',()=>{$('bigOv').hidden=false});
 $('bigClose').addEventListener('click',()=>{$('bigOv').hidden=true});
