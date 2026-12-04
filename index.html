@@ -481,7 +481,8 @@ html body.coarse #titleOv .chars{margin-right:calc(var(--u)*45 + env(safe-area-i
 /* forced landscape: phone that does not rotate (iPhone in Instagram, rotation lock) */
 html.rot,html.rot body{overflow:hidden}
 html.rot body{position:fixed;top:0;left:0;transform-origin:0 0;transform:translateX(100vw) rotate(90deg)}
-#rotate .rotgo{display:flex;flex-direction:column;align-items:center;gap:10px;margin:14px 0 6px}
+#rotate .rotgo{display:none;}
+#rotate.locked .rotgo{display:flex;flex-direction:column;align-items:center;gap:10px;margin:14px 0 6px}
 #rotate .rotgo span{font-size:16px;opacity:.85}
 
 :root{--VH:1dvh;--VW:1vw}
@@ -2011,6 +2012,11 @@ el.hidden=false;document.getElementById('iabStay').addEventListener('click',()=>
 </script>
 <script>
 document.getElementById('rotGo').addEventListener('click',()=>{window.__rot=true;document.documentElement.classList.add('rot');dispatchEvent(new Event('resize'));try{if(window.goatcounter&&goatcounter.count&&/github\.io$/.test(location.hostname))goatcounter.count({path:'gioca-girato',event:true})}catch(_){}});
+</script>
+<script>
+(()=>{const r=document.getElementById('rotate');let t=null;
+ const chk=()=>{clearTimeout(t);r.classList.remove('locked');if(!r.hidden)t=setTimeout(()=>{if(!r.hidden)r.classList.add('locked')},5000)};
+ new MutationObserver(chk).observe(r,{attributes:true,attributeFilter:['hidden']});chk();})();
 </script>
 </body>
 </html>
