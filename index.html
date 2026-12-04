@@ -642,7 +642,7 @@ let scale=1,dpr=1,vw=1,vh=1,k=1,hs=1,uval=1,coarse=false,camX=0,camY=0;
 
 /* ---------- layout / resize ---------- */
 function resize(){
-  if(window.__rot&&innerWidth>innerHeight){window.__rot=false;document.documentElement.classList.remove('rot');document.body.style.width=document.body.style.height=''}
+  {const want=matchMedia('(pointer:coarse)').matches&&innerHeight>innerWidth;if(want!==!!window.__rot){window.__rot=want;document.documentElement.classList.toggle('rot',want);if(!want)document.body.style.width=document.body.style.height=''}}
   if(window.__rot){vw=innerHeight;vh=innerWidth;document.body.style.width=vw+'px';document.body.style.height=vh+'px'}else{vw=innerWidth;vh=innerHeight}dpr=Math.min(window.devicePixelRatio||1,2);document.documentElement.style.setProperty('--VH',(vh/100)+'px');document.documentElement.style.setProperty('--VW',(vw/100)+'px');
   coarse=matchMedia('(pointer:coarse)').matches;
   const fit=Math.min(vw/W,vh/H);
@@ -651,7 +651,7 @@ function resize(){
   scale=fit;
   uval=coarse?Math.min(fit*2.05,vw/700):fit;document.body.classList.toggle('coarse',coarse);stage.style.setProperty('--u',uval+'px');{const to=document.getElementById('titleOv');if(to)to.style.setProperty('--u',(coarse?uval:Math.min(uval,vw/1880))+'px')}
   cv.width=Math.round(vw*dpr); cv.height=Math.round(vh*dpr);
-  $('rotate').hidden=!(coarse&&vh>vw);
+  $('rotate').hidden=true;
   try{onResize3()}catch(_){}
 }
 function fitOverlays(){
@@ -2009,14 +2009,6 @@ el.hidden=false;document.getElementById('iabStay').addEventListener('click',()=>
  if(end)new MutationObserver(()=>{if(end.hidden)return;const k=(document.getElementById('endKicker')||{}).textContent||'';
    const m=k.match(/Nivel (\d+)/);ev(m?'fine-perso-livello-'+m[1]:'fine-vinto')}).observe(end,{attributes:true,attributeFilter:['hidden']});
 })();
-</script>
-<script>
-document.getElementById('rotGo').addEventListener('click',()=>{window.__rot=true;document.documentElement.classList.add('rot');dispatchEvent(new Event('resize'));try{if(window.goatcounter&&goatcounter.count&&/github\.io$/.test(location.hostname))goatcounter.count({path:'gioca-girato',event:true})}catch(_){}});
-</script>
-<script>
-(()=>{const r=document.getElementById('rotate');let t=null;
- const chk=()=>{clearTimeout(t);r.classList.remove('locked');if(!r.hidden)t=setTimeout(()=>{if(!r.hidden)r.classList.add('locked')},5000)};
- new MutationObserver(chk).observe(r,{attributes:true,attributeFilter:['hidden']});chk();})();
 </script>
 </body>
 </html>
