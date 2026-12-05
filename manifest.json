@@ -1,8 +1,8 @@
 {
  "name": "¡Deposítame! XMAS 3D",
  "short_name": "Deposítame XMAS 3D",
- "start_url": "./",
- "scope": "./",
+ "start_url": "/depositamexmas/",
+ "scope": "/depositamexmas/",
  "display": "fullscreen",
  "orientation": "landscape",
  "background_color": "#0b1226",
@@ -11,13 +11,25 @@
   {
    "src": "icon-192.png",
    "sizes": "192x192",
-   "type": "image/png"
+   "type": "image/png",
+   "purpose": "any"
   },
   {
    "src": "icon-512.png",
    "sizes": "512x512",
    "type": "image/png",
-   "purpose": "any maskable"
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
   }
+ ],
+ "id": "/depositamexmas/",
+ "display_override": [
+  "fullscreen",
+  "standalone"
  ]
 }

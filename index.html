@@ -2042,5 +2042,6 @@ el.hidden=false;setTimeout(()=>dispatchEvent(new Event('resize')),0);document.ge
  document.getElementById('iosOk').addEventListener('click',()=>{document.getElementById('iosTip').hidden=true});
 })();
 </script>
+<script>if('serviceWorker' in navigator&&/github\.io$/.test(location.hostname))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 </body>
 </html>
