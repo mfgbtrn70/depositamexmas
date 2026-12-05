@@ -486,6 +486,10 @@ html.rot body{position:fixed;top:0;left:0;transform-origin:0 0;transform:transla
 #rotate .rotgo span{font-size:16px;opacity:.85}
 
 :root{--VH:1dvh;--VW:1vw}
+
+/* Instagram notice: fits short landscape screens */
+#iab{overflow-y:auto;justify-content:safe center}
+@media (orientation:landscape) and (max-height:500px){#iab{gap:8px;padding:10px 24px}#iabIso{width:36px}#iab .t1{font-size:22px}#iab .t2{font-size:16px}#iab .btn{font-size:20px!important;padding:10px 28px!important}#iab #iabStay{margin-top:0}}
 </style>
 <script>window.goatcounter={no_onload:true};</script>
 <script data-goatcounter="https://mariogindro.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -642,7 +646,7 @@ let scale=1,dpr=1,vw=1,vh=1,k=1,hs=1,uval=1,coarse=false,camX=0,camY=0;
 
 /* ---------- layout / resize ---------- */
 function resize(){
-  {const want=matchMedia('(pointer:coarse)').matches&&innerHeight>innerWidth;if(want!==!!window.__rot){window.__rot=want;document.documentElement.classList.toggle('rot',want);if(!want)document.body.style.width=document.body.style.height=''}}
+  {const ib=document.getElementById('iab');const want=matchMedia('(pointer:coarse)').matches&&innerHeight>innerWidth&&!(ib&&!ib.hidden);if(want!==!!window.__rot){window.__rot=want;document.documentElement.classList.toggle('rot',want);if(!want)document.body.style.width=document.body.style.height=''}}
   if(window.__rot){vw=innerHeight;vh=innerWidth;document.body.style.width=vw+'px';document.body.style.height=vh+'px'}else{vw=innerWidth;vh=innerHeight}dpr=Math.min(window.devicePixelRatio||1,2);document.documentElement.style.setProperty('--VH',(vh/100)+'px');document.documentElement.style.setProperty('--VW',(vw/100)+'px');
   coarse=matchMedia('(pointer:coarse)').matches;
   const fit=Math.min(vw/W,vh/H);
@@ -1978,7 +1982,7 @@ if(android){go.href='intent://'+url+'#Intent;scheme=https;package=com.android.ch
 else if(ios){go.textContent='Abrir en Safari';go.href='x-safari-https://'+url;document.querySelector('#iab .t1').textContent='Ábrelo en Safari para jugar mejor';
   const h=document.createElement('p');h.className='t2';h.textContent='Si no se abre: toca ··· arriba y elige «Abrir en el navegador».';go.after(h)}
 else{go.hidden=true}
-el.hidden=false;document.getElementById('iabStay').addEventListener('click',()=>{el.hidden=true})})();
+el.hidden=false;setTimeout(()=>dispatchEvent(new Event('resize')),0);document.getElementById('iabStay').addEventListener('click',()=>{el.hidden=true;dispatchEvent(new Event('resize'))})})();
 </script><script>
 /* ---- statistiche GoatCounter: solo sul sito pubblico ---- */
 (()=>{const ON=/github\.io$/.test(location.hostname);const q=[];
