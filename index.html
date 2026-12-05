@@ -498,6 +498,9 @@ html body.coarse .endbtns .instb{font-size:4.6dvh}
 #iosTip{position:fixed;inset:0;z-index:9999;background:#0b1226ee;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;color:#fff;text-align:center;font:600 22px/1.5 system-ui,sans-serif;padding:24px}
 #iosTip[hidden]{display:none}
 #iosTip b{color:#f2c75c}
+
+/* add-to-home invite centered under the buttons */
+html body .endbtns .instb{grid-column:1 / -1!important;grid-row:3!important;justify-self:center!important;text-align:center;margin-top:calc(var(--u)*4)}
 </style>
 <script>window.goatcounter={no_onload:true};</script>
 <script data-goatcounter="https://mariogindro.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -719,11 +722,11 @@ const LEVELS=[
    {name:'Chalets Aspen',sf:'italic 700 24px "Playfair Display",serif',item:'Chalet de Navidad',price:38000,icon:'chalet',wall:'#7a4a2e',sign:'#3d2214',ink:'#fff',line:'Navidad en mi chalet'},
    {name:'Porsha',sf:'700 30px "Josefin Sans",sans-serif',ls:10,item:'Camioneta plateada',price:45000,icon:'car',wall:'#c9ccd1',sign:'#1b1b1b',ink:'#fff',line:'Antes muerta que sin Cayenne plateado'}]},
 ];
-const RES_BUY=['Un regalito para mí','Merezco mi fortuna','Porque me lo merezco','#Resiliencia','Mi mejor versión','Controlo mi destino'];
-const RES_BROKE=['Papi Santa, deposítame','Porfy papi, deposítame','Gírame, papi','¿Y la Platinum del Don?'];
-const RES_CATCH=['¡Deposítame!','Porfy papi','¡Gírame!','Mi Don'];
-const PAT_FLEE=['Jo jo jo… ¡mi cartera no!','Feliz Navidad… a mi plata','Ni su cartera tampoco','¡Y yo en las fotos jamás!','No no no','Mi plata que se va','Yo pensaba que era amor','Camioneta y masajitos…'];
-const PAT_IDLE=['Jo jo jo, soy el patrocinador','Soy el patrocinador','Rumba y ron','Todo bajo mi control'];
+const RES_BUY=['¡Me lo merezco!','#Resiliencia','¡Para mí!'];
+const RES_BROKE=['Papi, deposítame','¡Gírame!'];
+const RES_CATCH=['¡Deposítame!','¡Gírame!','Mi Don'];
+const PAT_FLEE=['¡Mi cartera no!','¡Mi plata!','No no no'];
+const PAT_IDLE=['Jo jo jo','Rumba y ron'];
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const money=n=>'$'+Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.');
 const fol=n=>Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.');
@@ -890,7 +893,7 @@ document.addEventListener('visibilitychange',()=>{if(!actx)return;document.hidde
 /* ---------- helpers ---------- */
 function pop(x,y,text,color,size=30){S.pops.push({x,y,h:0,text,color,size,t:0})}
 function pop3(x,y,h,text,color,size=30){S.pops.push({x,y,h,text,color,size,t:0})}
-function say(c,text,dur=2.2){c.say=text;c.sayT=dur}
+function say(c,text,dur=2.2,force){if(!force&&S&&((S.p&&S.p.sayT>0)||(S.pat&&S.pat.sayT>0)||(window.__sayCool||0)>performance.now()))return;c.say=text;c.sayT=dur;window.__sayCool=performance.now()+4000}
 function collide(o,rad){
   for(let it=0;it<2;it++)for(const e of EDGES){const dd=(o.x-e.x)*e.nx+(o.y-e.y)*e.ny-(e.m||0);if(dd<0){o.x-=dd*e.nx;o.y-=dd*e.ny}}
   for(const b of OBST){const dx=o.x-b.x,dy=o.y-b.y,d=Math.hypot(dx,dy),r=b.r+rad;
@@ -927,20 +930,20 @@ function update(dt){
   pat.x+=pat.vx*dt;pat.y+=pat.vy*dt;collide(pat,24);
   if(Math.abs(pat.vx)>20)pat.face=pat.vx>0?1:-1;
   pat.walk+=Math.hypot(pat.vx,pat.vy)*dt*.05;pat.sayT-=dt;pat.idleT-=dt;
-  if(pat.idleT<=0){pat.idleT=7+Math.random()*5;if(pat.sayT<=0)say(pat,d<300?pick(PAT_FLEE):pick(PAT_IDLE))}
+  if(pat.idleT<=0){pat.idleT=15+Math.random()*8;if(pat.sayT<=0)say(pat,d<300?pick(PAT_FLEE):pick(PAT_IDLE))}
 
   // catch
   if(d<(coarse?82:66)&&pat.inv<=0){
     const DP=S.L.dep,amt=Math.round((DP[0]+Math.random()*DP[1]+S.lvDeps*DP[2])/100)*100;
     S.money+=amt;S.deps++;S.lvDeps++;pat.boost=true;S.poofs=(S.poofs||[]);S.poofs.push({x:pat.x,y:pat.y,h:60,t:0});pop3(pat.x,pat.y,190,'¡Turbo del Patrocinador!','#ffd84d',24);S.followers+=150;pat.inv=2.8;pat.burst=0;
     pop3(pat.x,pat.y,150,'+'+money(amt),'#7CFFB2',38);
-    say(p,pick(RES_CATCH),1.8);say(pat,pick(PAT_FLEE),2.4);register();
+    if(Math.random()<.5)say(p,pick(RES_CATCH),1.8);else say(pat,pick(PAT_FLEE),1.8);register();
   }
 
   // shops
   for(const s of realShops()){
     s.denyT-=dt;
-    if(!s.bought&&S.t>=s.close&&S.failT==null){S.failT=1.6;S.failName=s.name;say(p,'¡Noooo! ¡Cerró '+s.name+'!',2);break}
+    if(!s.bought&&S.t>=s.close&&S.failT==null){S.failT=1.6;S.failName=s.name;say(p,'¡Noooo!',2,true);break}
     if(s.bought||S.t>=s.close)continue;
     if(Math.hypot(p.x-s.dx,p.y-s.dy)>(coarse?72:62))continue;
     if(S.money>=s.price){
@@ -949,9 +952,9 @@ function update(dt){
       const gain=Math.round(s.price/4*S.combo);S.followers+=gain;
       pop3(s.dx,s.dy,250,'-'+money(s.price),'#ffd36b',34);
       pop3(s.dx,s.dy,205,'+$'+fol(gain)+(S.combo>1?' ×'+S.combo:''),'#fff4ea',22);
-      say(p,s.line||pick(RES_BUY),2.4);squeal(s.rank||0);
+      if(Math.random()<.35)say(p,pick(RES_BUY),1.8);squeal(s.rank||0);
     }else if(s.denyT<=0){
-      s.denyT=1.8;pop3(s.dx,s.dy,235,'Saldo insuficiente','#ff7a8f',24);say(p,pick(RES_BROKE),2);sfx('deny');
+      s.denyT=1.8;pop3(s.dx,s.dy,235,'Saldo insuficiente','#ff7a8f',24);say(p,pick(RES_BROKE),1.8);sfx('deny');
     }
   }
 
@@ -959,12 +962,12 @@ function update(dt){
   if(!S.gym&&S.t>S.gymNext){S.gym={x:180+Math.random()*920,y:290+Math.random()*360,life:9,beep:0,vx:0,vy:0};sfx('bip');
     collide(S.gym,40);}
   if(S.gym){S.gym.life-=dt;S.gym.beep+=dt;if(S.gym.beep>2.2){S.gym.beep=0;sfx('bip')}if(!S.gymHint){S.gymHint=1;pop3(S.gym.x,S.gym.y,120,'¡Pesas del GYM! Agárralas','#ffd36b',24)}
-    if(Math.hypot(p.x-S.gym.x,p.y-S.gym.y)<50){p.gym=7;S.gym=null;S.gymNext=S.t+24;pop3(p.x,p.y,190,'¡Entrenador en el gym!','#ffd36b',28);pop3(p.x,p.y,160,'Corres más rápido','#fff4ea',22);say(p,'Ahora tengo entrenador en el gym',2.2);sfx('gym')}
+    if(Math.hypot(p.x-S.gym.x,p.y-S.gym.y)<50){p.gym=7;S.gym=null;S.gymNext=S.t+24;pop3(p.x,p.y,190,'¡Entrenador en el gym!','#ffd36b',28);pop3(p.x,p.y,160,'Corres más rápido','#fff4ea',22);sfx('gym')}
     else if(S.gym.life<=0){S.gym=null;S.gymNext=S.t+18}}
 
   // music mode
   const ch=S.money<cheapestOpen()&&cheapestOpen()<Infinity;
-  if(ch!==S.chase){S.chase=ch;setMix(ch);if(ch){S.banner={text:'💸 ¡Sin plata! Atrapa al Patrocinador',t:0,col:'#e0143c'};say(S.p,'Porfy papi, deposítame',2.2)}}
+  if(ch!==S.chase){S.chase=ch;setMix(ch);if(ch){S.banner={text:'💸 ¡Sin plata! Atrapa al Patrocinador',t:0,col:'#e0143c'}}}
 
   if(S.poofs){for(const q of S.poofs)q.t+=dt;S.poofs=S.poofs.filter(q=>q.t<.7)}
   // pops
