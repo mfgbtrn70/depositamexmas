@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
-<meta name="theme-color" content="#0b1226">
+<meta name="theme-color" content="#0b1226"><meta name="application-name" content="Depositame XMAS"><meta name="apple-mobile-web-app-title" content="Depositame XMAS">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>¡Deposítame! XMAS 3D</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -2073,6 +2073,10 @@ el.hidden=false;setTimeout(()=>dispatchEvent(new Event('resize')),0);document.ge
  setInterval(chk,400);document.addEventListener('fullscreenchange',()=>{setTimeout(chk,60);setTimeout(chk,400)});
  if(window.visualViewport)visualViewport.addEventListener('resize',()=>setTimeout(chk,30));
  addEventListener('orientationchange',()=>{setTimeout(chk,150);setTimeout(chk,600)});})();
+</script>
+<script>
+/* ---- a schermo intero su telefono: blocca in orizzontale (Android Chrome) ---- */
+document.addEventListener('fullscreenchange',()=>{if(document.fullscreenElement&&matchMedia('(pointer:coarse)').matches){try{screen.orientation.lock('landscape').then(()=>setTimeout(()=>dispatchEvent(new Event('resize')),300)).catch(()=>{})}catch(_){}}});
 </script>
 </body>
 </html>

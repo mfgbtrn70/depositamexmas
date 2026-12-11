@@ -1,6 +1,6 @@
 {
- "name": "¡Deposítame! XMAS 3D",
- "short_name": "Deposítame XMAS 3D",
+ "name": "¡Deposítame! XMAS",
+ "short_name": "Depositame XMAS",
  "start_url": "/depositamexmas/",
  "scope": "/depositamexmas/",
  "display": "fullscreen",
