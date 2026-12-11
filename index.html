@@ -2056,11 +2056,11 @@ el.hidden=false;setTimeout(()=>dispatchEvent(new Event('resize')),0);document.ge
  if(!matchMedia('(pointer:coarse)').matches||inApp)return;
  let dp=null;
  addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;b.hidden=false});
- if(ios&&/Safari/i.test(ua)&&!/CriOS|FxiOS|EdgiOS/i.test(ua))b.hidden=false;
+ b.hidden=false;
  addEventListener('appinstalled',()=>{ev('salvato-sul-telefono');b.hidden=true});
  B.forEach(x=>x.addEventListener('click',async()=>{ev(x.id==='instBtn2'?'invito-salva-inizio':'invito-salva-toccato');
    if(dp){dp.prompt();try{const r=await dp.userChoice;ev(r&&r.outcome==='accepted'?'salva-si':'salva-no')}catch(_){}dp=null;b.hidden=true}
-   else if(ios){document.getElementById('iosTip').hidden=false}}));
+   else{const t=document.getElementById('iosTip');t.querySelector('p').innerHTML=ios?(/CriOS/i.test(ua)?'Toca <b>Compartir</b> <span class="ioss">⬆︎</span> arriba<br>y luego <b>«Añadir a pantalla de inicio»</b>':'Toca <b>Compartir</b> <span class="ioss">⬆︎</span> abajo<br>y luego <b>«Añadir a pantalla de inicio»</b>'):'Toca los <b>tres puntos ⋮</b> arriba a la derecha<br>y luego <b>«Instalar»</b> o <b>«Añadir a pantalla de inicio»</b>';t.hidden=false}}));
  document.getElementById('iosOk').addEventListener('click',()=>{document.getElementById('iosTip').hidden=true});
 })();
 </script>
