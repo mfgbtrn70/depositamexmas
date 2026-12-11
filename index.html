@@ -472,7 +472,8 @@ html body.coarse #lvlOv #lvImg{right:calc(calc(var(--VW)*4) + env(safe-area-inse
 
 /* level screens: texts a bit left of the character */
 html body #lvlOv .row>.col{margin-right:calc(var(--u)*200)!important;max-width:calc(var(--u)*760)!important}
-html body.coarse #lvlOv .row>.col{margin-right:calc(var(--VW)*12)!important;max-width:calc(var(--VW)*62)!important}
+html body.coarse #lvlOv .row>.col{margin-right:calc(var(--VW)*16)!important;max-width:calc(var(--VW)*54)!important}
+html body #lvlOv #lvCopy{white-space:normal!important;text-wrap:balance}
 
 /* phone title: texts away from the camera notch, chars closer to the right edge */
 html body.coarse #titleOv .row>.col{margin-left:max(calc(var(--VW)*7), env(safe-area-inset-left,0px))}
@@ -501,6 +502,10 @@ html body.coarse .endbtns .instb{font-size:4.6dvh}
 
 /* add-to-home invite centered under the buttons */
 html body .endbtns .instb{grid-column:1 / -1!important;grid-row:3!important;justify-self:center!important;text-align:center;margin-top:calc(var(--u)*4)}
+
+#titleOv .instb2{display:block;margin:calc(var(--u)*14) 0 0;background:none;border:0;padding:0;color:#0b1226;font:700 calc(var(--u)*26)/1.2 var(--f-ui);text-decoration:underline;cursor:pointer}
+#titleOv .instb2[hidden]{display:none}
+html body.coarse #titleOv .instb2{font-size:calc(var(--u)*30)}
 </style>
 <script>window.goatcounter={no_onload:true};</script>
 <script data-goatcounter="https://mariogindro.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -538,7 +543,7 @@ html body .endbtns .instb{grid-column:1 / -1!important;grid-row:3!important;just
                 <div class="step"><span>¡Antes de que <b>cierren las tiendas</b>!</span></div>
               </div>
             </div>
-            <div class="playrow"><button class="btn big" id="startBtn" type="button">¡JUGAR!</button><div class="howto"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="18.5" r="1.2" fill="currentColor"/></svg><b>Celular:</b> toca dónde ir</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 21h8M12 17v4" stroke="currentColor" stroke-width="2"/></svg><b>PC:</b> usa las flechas</span></div></div>
+            <div class="playrow"><button class="btn big" id="startBtn" type="button">¡JUGAR!</button><div class="howto"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="18.5" r="1.2" fill="currentColor"/></svg><b>Celular:</b> toca dónde ir</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 21h8M12 17v4" stroke="currentColor" stroke-width="2"/></svg><b>PC:</b> usa las flechas</span></div></div><button class="instb2" id="instBtn2" type="button" hidden>📲 Instalar el juego en tu teléfono</button>
           </div>
           <div class="chars" aria-hidden="true">
             <img id="tPat" alt="" style="height:calc(var(--u)*390);left:calc(var(--u)*-95)">
@@ -689,7 +694,7 @@ const IMG={};
 /* ---------- data ---------- */
 const LEVELS=[
  {day:'20 de diciembre',title:'Influencer',dur:110,start:2500,dep:[1500,1000,200],ps:160,theme:'day',img:'x_res_bag',
-  copy:'Una botella de Old Parr… y un nuevo amigo.',
+  copy:'Una botella de Old\u00a0Parr… y\u00a0un nuevo amigo.',
   shops:[
    {name:'Uñas Divinas',sf:'40px "Great Vibes",cursive',up:0,item:'Uñas navideñas',price:300,icon:'nails',wall:'#f7c6d5',sign:'#b3123f',ink:'#fff',line:'Ni una uña se me dañe'},
    {name:'Choco Chix',sf:'30px Shrikhand,serif',up:0,item:'Chocolate con las chix',price:400,icon:'cocoa',wall:'#7a4a2e',sign:'#3d2214',ink:'#ffd9b0',line:'Mujeres empoderadas como yo'},
@@ -2029,7 +2034,7 @@ el.hidden=false;setTimeout(()=>dispatchEvent(new Event('resize')),0);document.ge
 </script>
 <script>
 /* ---- invito a salvare il gioco sul telefono + conteggi ---- */
-(()=>{const b=document.getElementById('instBtn');if(!b)return;
+(()=>{const B=[document.getElementById('instBtn'),document.getElementById('instBtn2')].filter(Boolean);if(!B.length)return;const b={set hidden(v){B.forEach(x=>x.hidden=v)}};
  const ev=n=>{try{if(window.goatcounter&&goatcounter.count&&/github\.io$/.test(location.hostname))goatcounter.count({path:n,event:true})}catch(_){}};
  const standalone=matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||navigator.standalone;
  if(standalone){setTimeout(()=>ev('aperto-da-icona'),1500);return}
@@ -2039,9 +2044,9 @@ el.hidden=false;setTimeout(()=>dispatchEvent(new Event('resize')),0);document.ge
  addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;b.hidden=false});
  if(ios&&/Safari/i.test(ua)&&!/CriOS|FxiOS|EdgiOS/i.test(ua))b.hidden=false;
  addEventListener('appinstalled',()=>{ev('salvato-sul-telefono');b.hidden=true});
- b.addEventListener('click',async()=>{ev('invito-salva-toccato');
+ B.forEach(x=>x.addEventListener('click',async()=>{ev(x.id==='instBtn2'?'invito-salva-inizio':'invito-salva-toccato');
    if(dp){dp.prompt();try{const r=await dp.userChoice;ev(r&&r.outcome==='accepted'?'salva-si':'salva-no')}catch(_){}dp=null;b.hidden=true}
-   else if(ios){document.getElementById('iosTip').hidden=false}});
+   else if(ios){document.getElementById('iosTip').hidden=false}}));
  document.getElementById('iosOk').addEventListener('click',()=>{document.getElementById('iosTip').hidden=true});
 })();
 </script>
