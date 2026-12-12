@@ -684,7 +684,7 @@ let scale=1,dpr=1,vw=1,vh=1,k=1,hs=1,uval=1,coarse=false,camX=0,camY=0;
 
 /* ---------- layout / resize ---------- */
 function resize(){
-  {const ib=document.getElementById('iab');const want=matchMedia('(pointer:coarse)').matches&&innerHeight>innerWidth&&!(ib&&!ib.hidden);if(want!==!!window.__rot){window.__rot=want;document.documentElement.classList.toggle('rot',want);if(!want)document.body.style.width=document.body.style.height=''}}
+  {const ib=document.getElementById('iab'),tp=document.getElementById('iosTip');const want=matchMedia('(pointer:coarse)').matches&&innerHeight>innerWidth&&!(ib&&!ib.hidden)&&!(tp&&!tp.hidden);if(want!==!!window.__rot){window.__rot=want;document.documentElement.classList.toggle('rot',want);if(!want)document.body.style.width=document.body.style.height=''}}
   if(window.__rot){vw=innerHeight;vh=innerWidth;const bs=document.body.style;bs.width=vw+'px';bs.height=vh+'px';bs.transform='translateX('+innerWidth+'px) rotate(90deg)'}else{document.body.style.transform='';vw=innerWidth;vh=innerHeight}dpr=Math.min(window.devicePixelRatio||1,2);document.documentElement.style.setProperty('--VH',(vh/100)+'px');document.documentElement.style.setProperty('--VW',(vw/100)+'px');
   coarse=matchMedia('(pointer:coarse)').matches;
   const fit=Math.min(vw/W,vh/H);
@@ -2067,14 +2067,14 @@ el.hidden=false;setTimeout(()=>dispatchEvent(new Event('resize')),0);document.ge
  B.forEach(x=>x.addEventListener('click',async()=>{ev(x.id==='instBtn2'?'invito-salva-inizio':'invito-salva-toccato');
    if(dp){dp.prompt();try{const r=await dp.userChoice;const acc=r&&r.outcome==='accepted';ev(acc?'salva-si':'salva-no');if(acc){window.__inst=0;setTimeout(()=>{if(!window.__instOk){b.hidden=false;ev('installazione-non-arrivata')}},20000)}}catch(_){}dp=null;if(!window.__instOk)b.hidden=true}
    else{const t=document.getElementById('iosTip'),P=t.querySelector('p'),go=document.getElementById('tipChrome');
-     const andr=/Android/i.test(ua),chrome=/Chrome\//.test(ua)&&!/SamsungBrowser|EdgA|OPR|Firefox|DuckDuckGo|YaBrowser|MiuiBrowser|HeyTap|Brave/i.test(ua);
+     const andr=/Android/i.test(ua),chrome=/Chrome\//.test(ua)&&!/; wv\)|Version\/\d|SamsungBrowser|EdgA|OPR|Firefox|DuckDuckGo|YaBrowser|MiuiBrowser|HeyTap|Brave/i.test(ua);
      go.hidden=true;
      if(ios&&!/CriOS|FxiOS|EdgiOS/i.test(ua))P.innerHTML='<b>1.</b> Toca <b>Compartir</b> ⬆︎ abajo<br><b>2.</b> Toca <b>«Añadir a pantalla de inicio»</b><br><b>3.</b> Toca <b>«Añadir»</b>';
      else if(ios)P.innerHTML='Para instalarlo, abre este link en <b>Safari</b>';
-     else if(andr&&chrome)P.innerHTML='<b>1.</b> Toca los <b>tres puntos ⋮</b> arriba a la derecha<br><b>2.</b> Toca <b>«Instalar…»</b><br><b>3.</b> Toca <b>«Instalar»</b>';
+     else if(andr&&chrome)P.innerHTML='<b>1.</b> Toca los <b>tres puntos ⋮</b> arriba a la derecha<br><b>2.</b> Toca <b>«Instalar»</b>';
      else{P.innerHTML='Para instalarlo, ábrelo en <b>Chrome</b>';if(andr){go.hidden=false;go.href='intent://'+location.host+location.pathname+'#Intent;scheme=https;package=com.android.chrome;end'}}
-     t.hidden=false}}));
- document.getElementById('iosOk').addEventListener('click',()=>{document.getElementById('iosTip').hidden=true});
+     t.hidden=false;dispatchEvent(new Event('resize'))}}));
+ document.getElementById('iosOk').addEventListener('click',()=>{document.getElementById('iosTip').hidden=true;dispatchEvent(new Event('resize'))});
 })();
 </script>
 <script>if('serviceWorker' in navigator&&/github\.io$/.test(location.hostname))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
