@@ -2063,9 +2063,9 @@ el.hidden=false;setTimeout(()=>dispatchEvent(new Event('resize')),0);document.ge
  let dp=null;
  addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;b.hidden=false});
  b.hidden=false;
- addEventListener('appinstalled',()=>{ev('salvato-sul-telefono');b.hidden=true});
+ addEventListener('appinstalled',()=>{window.__instOk=1;ev('salvato-sul-telefono');b.hidden=true});
  B.forEach(x=>x.addEventListener('click',async()=>{ev(x.id==='instBtn2'?'invito-salva-inizio':'invito-salva-toccato');
-   if(dp){dp.prompt();try{const r=await dp.userChoice;ev(r&&r.outcome==='accepted'?'salva-si':'salva-no')}catch(_){}dp=null;b.hidden=true}
+   if(dp){dp.prompt();try{const r=await dp.userChoice;const acc=r&&r.outcome==='accepted';ev(acc?'salva-si':'salva-no');if(acc){window.__inst=0;setTimeout(()=>{if(!window.__instOk){b.hidden=false;ev('installazione-non-arrivata')}},20000)}}catch(_){}dp=null;if(!window.__instOk)b.hidden=true}
    else{const t=document.getElementById('iosTip'),P=t.querySelector('p'),go=document.getElementById('tipChrome');
      const andr=/Android/i.test(ua),chrome=/Chrome\//.test(ua)&&!/SamsungBrowser|EdgA|OPR|Firefox|DuckDuckGo|YaBrowser|MiuiBrowser|HeyTap|Brave/i.test(ua);
      go.hidden=true;
