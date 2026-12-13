@@ -843,6 +843,8 @@ function initMp3(){
     a.addEventListener('error',()=>{sndErr='archivo '+(a.error&&a.error.code)});tracks[k]={a,g:null};
   });
 }
+function musicHide(){try{for(const k in tracks)tracks[k].a.pause()}catch(_){}try{if(YTS&&YTS.pl&&YTS.pl.pauseVideo)YTS.pl.pauseVideo()}catch(_){}try{if(navigator.mediaSession)navigator.mediaSession.playbackState='none'}catch(_){}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)musicHide()});addEventListener('pagehide',musicHide);addEventListener('blur',()=>{if(document.hidden)musicHide()});
 function musicTouch(ev){try{const onBtn=!!(ev&&ev.target&&ev.target.closest&&ev.target.closest('button'));
   if(!S||endDone||muted)return;const lv=!$('lvlOv').hidden;if(!running&&!lv)return;
   if(onBtn&&YTS.ready&&!YTS.failed&&!YTS.on&&(YTS.tries||0)<6){YTS.tries=(YTS.tries||0)+1;YTS.on=true;let t=null;try{const a=S.chase?tracks.pat.a:tracks.res.a;t=a.currentTime;for(const k in tracks)tracks[k].a.pause()}catch(_){}ytPlay(S.chase?'pat':'res',t);return}
