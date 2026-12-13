@@ -3,8 +3,7 @@
  "short_name": "Depositame XMAS",
  "start_url": "/depositamexmas/",
  "scope": "/depositamexmas/",
- "display": "fullscreen",
- "orientation": "landscape",
+ "display": "standalone",
  "background_color": "#0b1226",
  "theme_color": "#0b1226",
  "icons": [
@@ -27,9 +26,5 @@
    "purpose": "maskable"
   }
  ],
- "id": "/depositamexmas/",
- "display_override": [
-  "fullscreen",
-  "standalone"
- ]
+ "id": "/depositamexmas/"
 }
