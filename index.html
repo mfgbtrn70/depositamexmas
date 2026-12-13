@@ -684,7 +684,7 @@ let scale=1,dpr=1,vw=1,vh=1,k=1,hs=1,uval=1,coarse=false,camX=0,camY=0;
 
 /* ---------- layout / resize ---------- */
 function resize(){
-  {const ib=document.getElementById('iab'),tp=document.getElementById('iosTip');const want=matchMedia('(pointer:coarse)').matches&&innerHeight>innerWidth&&!(ib&&!ib.hidden)&&!(tp&&!tp.hidden);if(want!==!!window.__rot){window.__rot=want;document.documentElement.classList.toggle('rot',want);if(!want)document.body.style.width=document.body.style.height=''}}
+  {const ib=document.getElementById('iab'),tp=document.getElementById('iosTip');const want=matchMedia('(pointer:coarse)').matches&&innerHeight>innerWidth&&!(ib&&!ib.hidden)&&!(tp&&!tp.hidden)&&!((window.__ig=document.getElementById('instGo'))&&!window.__ig.hidden);if(want!==!!window.__rot){window.__rot=want;document.documentElement.classList.toggle('rot',want);if(!want)document.body.style.width=document.body.style.height=''}}
   if(window.__rot){vw=innerHeight;vh=innerWidth;const bs=document.body.style;bs.width=vw+'px';bs.height=vh+'px';bs.transform='translateX('+innerWidth+'px) rotate(90deg)'}else{document.body.style.transform='';vw=innerWidth;vh=innerHeight}dpr=Math.min(window.devicePixelRatio||1,2);document.documentElement.style.setProperty('--VH',(vh/100)+'px');document.documentElement.style.setProperty('--VW',(vw/100)+'px');
   coarse=matchMedia('(pointer:coarse)').matches;
   const fit=Math.min(vw/W,vh/H);
@@ -2016,7 +2016,9 @@ if(!inApp)return;const android=/Android/i.test(ua),ios=/iPhone|iPad|iPod/i.test(
 const app=/Instagram/i.test(ua)?'Instagram':/FBAN|FBAV|FB_IAB|FBIOS|Messenger/i.test(ua)?'Facebook':'esta app';
 document.getElementById('iabTxt').textContent='Desde '+app+' el juego no puede guardar ni compartir tu tarjeta.';
 const go=document.getElementById('iabGo');const url=location.href.replace(/^https?:\/\//,'');
-if(android){go.href='intent://'+url+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(location.href)+';end'}
+if(android){go.href='intent://'+url+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(location.href)+';end';
+  const u=new URL(location.href);u.searchParams.set('inst','1');const ib=document.createElement('a');ib.className='btn';ib.id='iabInst';ib.innerHTML='Instalar el juego';ib.style.cssText='background:#D8193F!important;color:#fff!important';ib.href='intent://'+u.href.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(u.href)+';end';
+  ib.addEventListener('click',()=>{try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'instagram-instala',event:true})}catch(_){}});go.after(ib)}
 else if(ios){go.hidden=true;document.querySelector('#iab .t1').textContent='Ábrelo en Safari para jugar mejor';
   document.getElementById('iabTxt').innerHTML='<b>1.</b> Toca <b>···</b> arriba a la derecha<br><b>2.</b> Toca <b>«Abrir en navegador externo»</b>';const it=document.getElementById('iabTxt');it.style.cssText='font-size:22px;line-height:1.7;text-align:left';const st=document.getElementById('iabStay');st.textContent='o juega aquí';st.style.fontSize='20px'}
 else{go.hidden=true}
@@ -2063,6 +2065,13 @@ el.hidden=false;setTimeout(()=>dispatchEvent(new Event('resize')),0);document.ge
  let dp=null;
  addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;b.hidden=false});
  b.hidden=false;
+ if(new URLSearchParams(location.search).get('inst')==='1'){try{const u=new URL(location.href);u.searchParams.delete('inst');history.replaceState(null,'',u.pathname+u.search+u.hash)}catch(_){}
+   const o=document.createElement('div');o.id='instGo';o.style.cssText='position:fixed;inset:0;z-index:9999;background:#0b1226f2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;color:#fff;text-align:center;font:700 26px/1.4 system-ui,sans-serif;padding:24px';
+   o.innerHTML='<div style="color:#f2c75c">¡Último paso!</div><button type="button" class="btn" id="instGoBtn" style="font-size:26px!important;padding:16px 54px!important;background:#D8193F!important;color:#fff!important;border:0;border-radius:999px">Instalar</button><button type="button" id="instGoNo" style="background:none;border:0;color:#fff9;font-size:18px;text-decoration:underline">ahora no</button>';
+   document.body.appendChild(o);ev('instala-da-instagram-arrivo');dispatchEvent(new Event('resize'));
+   const close=()=>{o.hidden=true;o.style.display='none';dispatchEvent(new Event('resize'))};
+   o.querySelector('#instGoBtn').addEventListener('click',()=>{close();const t=document.getElementById('instBtn2')||B[0];t.click()});
+   o.querySelector('#instGoNo').addEventListener('click',close)}
  addEventListener('appinstalled',()=>{window.__instOk=1;ev('salvato-sul-telefono');b.hidden=true});
  B.forEach(x=>x.addEventListener('click',async()=>{ev(x.id==='instBtn2'?'invito-salva-inizio':'invito-salva-toccato');
    if(dp){dp.prompt();try{const r=await dp.userChoice;const acc=r&&r.outcome==='accepted';ev(acc?'salva-si':'salva-no');if(acc){window.__inst=0;setTimeout(()=>{if(!window.__instOk){b.hidden=false;ev('installazione-non-arrivata')}},20000)}}catch(_){}dp=null;if(!window.__instOk)b.hidden=true}
