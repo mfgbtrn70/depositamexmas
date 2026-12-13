@@ -2017,8 +2017,8 @@ const app=/Instagram/i.test(ua)?'Instagram':/FBAN|FBAV|FB_IAB|FBIOS|Messenger/i.
 document.getElementById('iabTxt').textContent='Desde '+app+' el juego no puede guardar ni compartir tu tarjeta.';
 const go=document.getElementById('iabGo');const url=location.href.replace(/^https?:\/\//,'');
 if(android){go.href='intent://'+url+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(location.href)+';end'}
-else if(ios){go.textContent='Abrir en Safari';go.href='x-safari-https://'+url;document.querySelector('#iab .t1').textContent='Ábrelo en Safari para jugar mejor';
-  const h=document.createElement('p');h.className='t2';h.textContent='Si no se abre: toca ··· arriba y elige «Abrir en el navegador».';go.after(h)}
+else if(ios){go.hidden=true;document.querySelector('#iab .t1').textContent='Ábrelo en Safari para jugar mejor';
+  document.getElementById('iabTxt').innerHTML='<b>1.</b> Toca <b>···</b> arriba a la derecha<br><b>2.</b> Toca <b>«Abrir en navegador externo»</b>';const it=document.getElementById('iabTxt');it.style.cssText='font-size:22px;line-height:1.7;text-align:left';const st=document.getElementById('iabStay');st.textContent='o juega aquí';st.style.fontSize='20px'}
 else{go.hidden=true}
 el.hidden=false;setTimeout(()=>dispatchEvent(new Event('resize')),0);document.getElementById('iabStay').addEventListener('click',()=>{el.hidden=true;dispatchEvent(new Event('resize'))})})();
 </script><script>
