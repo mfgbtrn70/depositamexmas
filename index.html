@@ -2078,7 +2078,7 @@ el.hidden=false;setTimeout(()=>dispatchEvent(new Event('resize')),0);document.ge
    else{const t=document.getElementById('iosTip'),P=t.querySelector('p'),go=document.getElementById('tipChrome');
      const andr=/Android/i.test(ua),chrome=/Chrome\//.test(ua)&&!/; wv\)|Version\/\d|SamsungBrowser|EdgA|OPR|Firefox|DuckDuckGo|YaBrowser|MiuiBrowser|HeyTap|Brave/i.test(ua);
      go.hidden=true;
-     if(ios&&!/CriOS|FxiOS|EdgiOS/i.test(ua))P.innerHTML='<b>1.</b> Toca <b>Compartir</b> ⬆︎ abajo<br><b>2.</b> Toca <b>«Añadir a pantalla de inicio»</b><br><b>3.</b> Toca <b>«Añadir»</b>';
+     if(ios&&!/CriOS|FxiOS|EdgiOS/i.test(ua))P.innerHTML='<b>1.</b> Toca <b>☰</b> o <b>···</b> en la barra de abajo<br><b>2.</b> Toca <b>«Compartir»</b> ⬆︎<br><b>3.</b> Toca <b>«Agregar a inicio»</b>';
      else if(ios)P.innerHTML='Para instalarlo, abre este link en <b>Safari</b>';
      else if(andr&&chrome)P.innerHTML='<b>1.</b> Toca los <b>tres puntos ⋮</b> arriba a la derecha<br><b>2.</b> Toca <b>«Instalar»</b>';
      else{P.innerHTML='Para instalarlo, ábrelo en <b>Chrome</b>';if(andr){go.hidden=false;go.href='intent://'+location.host+location.pathname+'#Intent;scheme=https;package=com.android.chrome;end'}}
