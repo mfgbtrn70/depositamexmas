@@ -1290,7 +1290,7 @@ function drawHUD(){
   g.font='34px Shrikhand,Georgia,serif';g.fillStyle=S.chase?'#ff7a8f':'#e9b949';g.fillText(money(S.money),44,52);
   g.textAlign='left';g.font='15px "Fugaz One",system-ui,sans-serif';g.fillStyle='#fff4ea99';g.fillText(SX<1?'NIVEL '+(S.level+1):'NIVEL '+(S.level+1)+' · '+S.L.title.toUpperCase(),510*SX,22);
   const late=S.dur-S.t<20&&Math.sin(S.t*10)>0;
-  g.font='34px Shrikhand,Georgia,serif';g.fillStyle=late?'#ff7a8f':'#fff4ea';g.fillText(clock(S.t),510*SX,52);
+  {const ct=clock(S.t);g.font='34px Shrikhand,Georgia,serif';const cw=g.measureText(ct).width,av=205*SX;if(cw>av)g.font=Math.floor(34*av/cw)+'px Shrikhand,Georgia,serif';g.fillStyle=late?'#ff7a8f':'#fff4ea';g.fillText(ct,510*SX,52);}
   // purchased strip
   g.textAlign='left';
   const RS=realShops(),done=RS.filter(s=>s.bought).length;
