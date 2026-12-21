@@ -484,7 +484,7 @@ html.rot,html.rot body{overflow:hidden}
 html.rot body{position:fixed;top:0;left:0;margin:0;transform-origin:0 0}
 #rotate .rotgo{display:none;}
 #rotate.locked .rotgo{display:flex;flex-direction:column;align-items:center;gap:10px;margin:14px 0 6px}
-#rotate .rotgo span{font-size:16px;opacity:.85}
+#rotate .rotgo span{font-size:16px;opacity:.85} #rotate .rchars{display:flex;gap:8px;align-items:flex-end;justify-content:center} #rotate .rchars img{height:calc(var(--VH)*20);width:auto} @media (max-height:700px){#rotate strong.rtitle{font-size:30px!important}#rotate .rphone{font-size:52px!important}#rotate{gap:10px!important}} #rotate strong.rtitle{color:#D8193F!important;font-size:40px!important;font-family:Shrikhand,var(--f-display)!important;text-shadow:2px 2px 0 #E9B949} #rotate .rphone{font-size:72px;line-height:1;animation:rph 2s ease-in-out infinite} @keyframes rph{0%,25%{transform:rotate(0)}55%,85%{transform:rotate(90deg)}100%{transform:rotate(0)}}
 
 :root{--VH:1dvh;--VW:1vw}
 
@@ -667,7 +667,7 @@ html body .xmas{background:#1f7a3a!important;box-shadow:0 0 0 .06em #fff,0 .08em
 </div>
 <button id="sndBtn" type="button" hidden>Toca aquí para activar la música</button>
 <div id="ytBox" class="off"><div class="ytl">♪ <span id="ytNow">Gindro</span></div><div id="yt_res_w" class="ytv"><div id="yt_res"></div></div><div id="yt_pat_w" class="ytv off"><div id="yt_pat"></div></div></div>
-<div id="rotate" hidden><strong class="r-play">Juego en pausa</strong><strong class="r-idle">Gira el teléfono</strong><span class="r-play">Gira el teléfono en horizontal para seguir jugando</span><span class="r-idle">Se juega en horizontal</span>
+<div id="rotate" hidden><strong class="r-play">Juego en pausa</strong><div class="r-idle rchars"><img id="rPat" alt=""><img id="rRes" alt=""></div><strong class="r-idle rtitle">¡Deposítame! XMAS</strong><script>document.getElementById("rPat").src=document.getElementById("spPat").src;document.getElementById("rRes").src=document.getElementById("spRes").src</script><div class="r-idle rphone">📱</div><strong class="r-idle">Gira el teléfono</strong><span class="r-play">Gira el teléfono en horizontal para seguir jugando</span><span class="r-idle">Se juega en horizontal</span>
   <div class="rotgo"><button type="button" class="btn big" id="rotGo">Jugar así</button><span>¿No gira? Pon el teléfono de lado y toca aquí</span></div><div class="rbtns"><button type="button" class="btn" id="rHome">🏠 Inicio</button><button type="button" class="btn ghost" id="rMute">🔇 Música</button><button type="button" class="btn ghost" id="rExit">✕ Salir</button></div></div>
 
 <script>
@@ -684,7 +684,7 @@ let scale=1,dpr=1,vw=1,vh=1,k=1,hs=1,uval=1,coarse=false,camX=0,camY=0;
 
 /* ---------- layout / resize ---------- */
 function resize(){
-  {const ib=document.getElementById('iab'),tp=document.getElementById('iosTip');const want=matchMedia('(pointer:coarse)').matches&&innerHeight>innerWidth&&!(ib&&!ib.hidden)&&!(tp&&!tp.hidden)&&!((window.__ig=document.getElementById('instGo'))&&!window.__ig.hidden);if(want!==!!window.__rot){window.__rot=want;document.documentElement.classList.toggle('rot',want);if(!want)document.body.style.width=document.body.style.height=''}}
+  {const ib=document.getElementById('iab'),tp=document.getElementById('iosTip');const want=!!window.__portOk&&matchMedia('(pointer:coarse)').matches&&innerHeight>innerWidth&&!(ib&&!ib.hidden)&&!(tp&&!tp.hidden)&&!((window.__ig=document.getElementById('instGo'))&&!window.__ig.hidden);if(want!==!!window.__rot){window.__rot=want;document.documentElement.classList.toggle('rot',want);if(!want)document.body.style.width=document.body.style.height=''}}
   if(window.__rot){vw=innerHeight;vh=innerWidth;const bs=document.body.style;bs.width=vw+'px';bs.height=vh+'px';bs.transform='translateX('+innerWidth+'px) rotate(90deg)'}else{document.body.style.transform='';vw=innerWidth;vh=innerHeight}dpr=Math.min(window.devicePixelRatio||1,2);document.documentElement.style.setProperty('--VH',(vh/100)+'px');document.documentElement.style.setProperty('--VW',(vw/100)+'px');
   coarse=matchMedia('(pointer:coarse)').matches;
   const fit=Math.min(vw/W,vh/H);
@@ -693,7 +693,7 @@ function resize(){
   scale=fit;
   uval=coarse?Math.min(fit*2.05,vw/700):fit;document.body.classList.toggle('coarse',coarse);stage.style.setProperty('--u',uval+'px');{const to=document.getElementById('titleOv');if(to)to.style.setProperty('--u',(coarse?uval:Math.min(uval,vw/1880))+'px')}
   cv.width=Math.round(vw*dpr); cv.height=Math.round(vh*dpr);
-  $('rotate').hidden=true;
+  {const co=matchMedia('(pointer:coarse)').matches,po=innerHeight>innerWidth;if(co&&!po&&!window.__portOk){window.__portOk=true;try{if(window.goatcounter&&goatcounter.count&&/github\.io$/.test(location.hostname))goatcounter.count({path:'girato',event:true})}catch(_){}}const need=co&&po&&!window.__portOk;$('rotate').hidden=!need;$('rotate').classList.toggle('locked',need)}
   try{onResize3()}catch(_){}
 }
 function fitOverlays(){
@@ -1931,7 +1931,7 @@ const fsEl=document.documentElement;
 $('startBtn').addEventListener('click',start);
 const rMuteTxt=()=>{$('rMute').textContent=muted?'🔊 Música':'🔇 Música'};
 $('rMute').addEventListener('click',()=>{$('mute').click();rMuteTxt()});
-$('rHome').addEventListener('click',()=>{$('homeBtn').click()});
+$('rHome').addEventListener('click',()=>{$('homeBtn').click()}); $('rotGo').addEventListener('click',()=>{window.__portOk=true;resize()});
 $('rExit').addEventListener('click',()=>{$('homeBtn').click();if(!muted)$('mute').click();rMuteTxt();try{if(document.fullscreenElement)document.exitFullscreen()}catch(_){}});
 new MutationObserver(()=>{rMuteTxt();const rot=!$('rotate').hidden;
   try{if(rot){for(const k in tracks)if(!tracks[k].a.paused){tracks[k].a.pause();tracks[k].wasOn=true}}
@@ -2056,6 +2056,7 @@ const show=()=>{el.hidden=false;setTimeout(()=>dispatchEvent(new Event('resize')
    else if(id==='bigSave')ev('tarjeta-guardar');
    else if(id==='bigShare')ev('tarjeta-compartir');
    else if(id==='iabGo')ev('instagram-apre-chrome');
+   else if(id==='rotGo')ev('gira-jugar-asi');
    else if(id==='iabStay')ev('instagram-resta');
    else if(/spotify\.com/.test(h))ev('spotify'+(where?'-'+where:''));
    else if(/youtube\.com|youtu\.be/.test(h))ev('youtube'+(where?'-'+where:''));
