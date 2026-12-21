@@ -2033,7 +2033,7 @@ if(android){go.href='intent://'+url+'#Intent;scheme=https;package=com.android.ch
 else if(ios){go.hidden=true;document.querySelector('#iab .t1').textContent='Ábrelo en Safari para jugar mejor';
   document.getElementById('iabTxt').innerHTML='<b>1.</b> Toca <b>···</b> arriba a la derecha<br><b>2.</b> Toca <b>«Abrir en navegador externo»</b>';const it=document.getElementById('iabTxt');it.style.cssText='font-size:22px;line-height:1.7;text-align:left';const st=document.getElementById('iabStay');st.textContent='o juega aquí';st.style.fontSize='20px'}
 else{go.hidden=true}
-el.hidden=false;setTimeout(()=>dispatchEvent(new Event('resize')),0);document.getElementById('iabStay').addEventListener('click',()=>{el.hidden=true;dispatchEvent(new Event('resize'))})})();
+const show=()=>{el.hidden=false;setTimeout(()=>dispatchEvent(new Event('resize')),0)};const cb=document.getElementById('cardBtn');if(cb)cb.addEventListener('click',show);document.getElementById('iabStay').addEventListener('click',()=>{el.hidden=true;dispatchEvent(new Event('resize'))})})();
 </script><script>
 /* ---- statistiche GoatCounter: solo sul sito pubblico ---- */
 (()=>{const ON=/github\.io$/.test(location.hostname);const q=[];
