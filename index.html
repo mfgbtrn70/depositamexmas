@@ -761,7 +761,7 @@ const clock=t=>{const D=S?S.dur:DAY;const m=600+Math.min(t,D)/D*660;const h=Math
 /* ---------- world ---------- */
 const BX0=-150,BX1=1430,BY0=240,BY1=690;
 const OBST=[{x:640,y:460,r:78,k:'tree'}];
-let S=null;
+let S=null;window.S0=()=>{try{return S?S.t:0}catch(_){return 0}};
 
 function newGame(){
   S={level:-1,money:0,followers:0,buys:0,deps:0,pops:[],over:false,dur:DAY,t:0,shops:[],chase:false,
@@ -814,8 +814,8 @@ function inputVec(){
 }
 
 /* ---------- audio ---------- */
-let actx=null,master=null,tracks={},muted=false,endTimer=null;
-const VOL=.02; // default music volume (background)
+let actx=null,master=null,tracks={},muted=false,endTimer=null;window.MUT0=()=>muted;
+const VOL=.08; // default music volume (background)
 const AUDIO={resStart:0,depStart:184,endStart:170,endStop:178.5}; // seconds: 'Deposítame' in El Patrocinador; 'Porque me lo merezco' in Hashtag Resiliencia
 /* ---------- YouTube mode: music from the official videos (only when the game runs on its own website) ---------- */
 const YTV={res:{id:'GoBUELnC-SI',off:0},pat:{id:'PxZR8xjcwEk',off:0}}; // off = seconds the video is ahead of the audio file
@@ -1788,7 +1788,7 @@ function render(){
 init3D();{const go=()=>{setTimeout(()=>{document.body.classList.add('ready');setTimeout(()=>{const sp=document.getElementById('splash');if(sp)sp.remove()},600)},250)};const f=()=>{try{(document.fonts?document.fonts.ready:Promise.resolve()).then(go,go)}catch(_){go()}};if(document.readyState==='complete')f();else addEventListener('load',f);setTimeout(go,12000)}if(location.hostname==='localhost')window.__S=()=>S;
 
 /* ---------- flow ---------- */
-let running=false,last=0;
+let running=false,last=0;window.RUN0=()=>running;
 let wasIn=null;
 function loop(now){
   document.body.classList.toggle('hasS',!!S);
@@ -2070,6 +2070,7 @@ const show=()=>{el.hidden=false;setTimeout(()=>dispatchEvent(new Event('resize')
    else if(id==='bigShare')ev('tarjeta-compartir');
    else if(id==='iabGo')ev('instagram-apre-chrome');
    else if(id==='rotGo')ev('gira-jugar-asi');
+   else if(id==='mute'){try{ev(window.MUT0&&MUT0()?'audio-acceso':'audio-spento-'+(where||(window.RUN0&&RUN0()?'partita':'altro')))}catch(_){}}
    else if(id==='iabStay')ev('instagram-resta');
    else if(/spotify\.com/.test(h))ev('spotify'+(where?'-'+where:''));
    else if(/youtube\.com|youtu\.be/.test(h))ev('youtube'+(where?'-'+where:''));
@@ -2077,6 +2078,14 @@ const show=()=>{el.hidden=false;setTimeout(()=>dispatchEvent(new Event('resize')
  const end=document.getElementById('endOv');
  if(end)new MutationObserver(()=>{if(end.hidden)return;const k=(document.getElementById('endKicker')||{}).textContent||'';
    const m=k.match(/Nivel (\d+)/);ev(m?'fine-perso-livello-'+m[1]:'fine-vinto')}).observe(end,{attributes:true,attributeFilter:['hidden']});
+ const t0=Date.now(),bk=s=>s<10?'0-10s':s<30?'10-30s':s<60?'30-60s':'oltre-60s';let left=false;
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='hidden'||left)return;left=true;
+   try{const vis=id=>{const e=document.getElementById(id);return e&&!e.hidden};let w;
+     if(window.RUN0&&RUN0()&&window.S0){w='esce-in-partita-'+bk(window.S0())}
+     else if(vis('lvlOv'))w='esce-scheda-livello';
+     else if(vis('endOv')||vis('bigOv'))w='esce-fine-partita';
+     else w='esce-prima-di-jugar-'+bk((Date.now()-t0)/1000);
+     ev(w)}catch(_){}});
 })();
 </script>
 <script>
