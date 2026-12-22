@@ -2037,6 +2037,17 @@ else if(ios){go.hidden=true;document.querySelector('#iab .t1').textContent='Ábr
 else{go.hidden=true}
 const show=()=>{el.hidden=false;setTimeout(()=>dispatchEvent(new Event('resize')),0)};const cb=document.getElementById('cardBtn');if(cb)cb.addEventListener('click',show);document.getElementById('iabStay').addEventListener('click',()=>{el.hidden=true;dispatchEvent(new Event('resize'))})})();
 </script><script>
+/* ---- 21/12: da Instagram/Facebook su Android prova ad aprire il gioco in Chrome; se l'app lo blocca, il gioco resta qui ---- */
+(()=>{const ua=navigator.userAgent;const ON=/github\.io$/.test(location.hostname);
+ const cnt=n=>{try{if(ON&&window.goatcounter&&goatcounter.count)goatcounter.count({path:n,event:true})}catch(_){}};
+ const u=new URL(location.href);
+ if(u.searchParams.get('via')==='ig'&&!/Instagram|FBAN|FBAV|FB_IAB/i.test(ua)){const w=()=>{if(window.goatcounter&&goatcounter.count)cnt('arrivato-in-chrome');else setTimeout(w,700)};w();return}
+ if(!/Android/i.test(ua)||!/Instagram|FBAN|FBAV|FB_IAB/i.test(ua))return;
+ try{if(sessionStorage.getItem('provaChrome'))return;sessionStorage.setItem('provaChrome','1')}catch(_){}
+ u.searchParams.set('via','ig');
+ const go=()=>{location.href='intent://'+u.href.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;end'};
+ let n=0;const w=()=>{if(window.goatcounter&&goatcounter.count){cnt('prova-chrome');setTimeout(go,300)}else if(++n<5)setTimeout(w,400);else go()};w();
+})();
 /* ---- statistiche GoatCounter: solo sul sito pubblico ---- */
 (()=>{const ON=/github\.io$/.test(location.hostname);const q=[];
  const send=(path,title,ev)=>{if(!ON)return;const go=()=>{try{window.goatcounter.count({path,title:title||path,event:!!ev})}catch(_){}};
