@@ -815,7 +815,7 @@ function inputVec(){
 
 /* ---------- audio ---------- */
 let actx=null,master=null,tracks={},muted=false,endTimer=null;
-const VOL=.04; // default music volume (background)
+const VOL=.02; // default music volume (background)
 const AUDIO={resStart:0,depStart:184,endStart:170,endStop:178.5}; // seconds: 'Deposítame' in El Patrocinador; 'Porque me lo merezco' in Hashtag Resiliencia
 /* ---------- YouTube mode: music from the official videos (only when the game runs on its own website) ---------- */
 const YTV={res:{id:'GoBUELnC-SI',off:0},pat:{id:'PxZR8xjcwEk',off:0}}; // off = seconds the video is ahead of the audio file
@@ -859,7 +859,7 @@ function ytFallback(){ // YouTube did not really play: go back to the mp3 files
 }
 function initAudio(){
   if(actx)return;
-  try{actx=new (window.AudioContext||window.webkitAudioContext)();master=actx.createGain();master.gain.value=muted?0:.4;master.connect(actx.destination)}catch(_){actx=null}
+  try{actx=new (window.AudioContext||window.webkitAudioContext)();master=actx.createGain();master.gain.value=muted?0:.2;master.connect(actx.destination)}catch(_){actx=null}
   if(actx&&actx.state==='suspended')actx.resume();
   YTS.wait=true;if(YTS.ready&&!YTS.failed){YTS.on=true;return}
   initMp3();tracks.res.a.play().catch(e=>{sndErr=e&&e.name||'error'});
@@ -915,7 +915,7 @@ function sfx(kind){
     const st=kind==='bip'?.16:.08;g.gain.setValueAtTime(0,t+i*st);g.gain.linearRampToValueAtTime(kind==='deny'?.03:kind==='bip'?.04:.1,t+i*st+.01);g.gain.exponentialRampToValueAtTime(.001,t+i*st+(kind==='bip'?.08:.25));
     o.connect(g);g.connect(actx.destination);o.start(t+i*(kind==='bip'?.16:.08));o.stop(t+i*(kind==='bip'?.16:.08)+(kind==='bip'?.09:.3))});
 }
-$('mute').addEventListener('click',()=>{muted=!muted;if(YTS.on)for(const k in YTS.p){try{muted?YTS.p[k].mute():YTS.p[k].unMute()}catch(_){}}if(master)master.gain.value=muted?0:.4;for(const k in tracks)tracks[k].a.muted=muted;
+$('mute').addEventListener('click',()=>{muted=!muted;if(YTS.on)for(const k in YTS.p){try{muted?YTS.p[k].mute():YTS.p[k].unMute()}catch(_){}}if(master)master.gain.value=muted?0:.2;for(const k in tracks)tracks[k].a.muted=muted;
   $('muteWave').style.display=muted?'none':'';$('muteX').style.display=muted?'':'none';$('mute').setAttribute('aria-label',muted?'Activar música':'Silenciar música')});
 document.addEventListener('visibilitychange',()=>{if(!actx)return;document.hidden?actx.suspend():actx.resume()});
 
