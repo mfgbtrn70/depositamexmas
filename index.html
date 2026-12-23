@@ -2045,13 +2045,14 @@ const show=()=>{el.hidden=false;setTimeout(()=>dispatchEvent(new Event('resize')
  const ev=(n)=>send(n,n,true);
  send(location.pathname,document.title,false); // visita
  const iab=/Instagram|FBAN|FBAV|FB_IAB|FBIOS|Messenger|Threads|TikTok/i.test(navigator.userAgent);
+ const SRC=(()=>{try{const p=new URLSearchParams(location.search);let r=p.get('ref')||p.get('utm_source')||'';if(!r){const d=document.referrer||'';if(/youtube|youtu\.be/i.test(d))r='youtube';else if(/instagram/i.test(d))r='instagram';else if(/facebook|fb\./i.test(d))r='facebook';else if(iab)r='app-instagram';else r='diretto'}return r.toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,20)||'diretto'}catch(_){return 'diretto'}})();
  if(iab)ev('aperto-in-instagram');
  const once={};
  document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('a,button');if(!t)return;
    const id=t.id||'',h=t.getAttribute('href')||'';
    const scr=['titleOv','lvlOv','endOv','bigOv','rotate'].find(o=>{const el=document.getElementById(o);return el&&!el.hidden&&el.contains(t)})||'';
    const where={titleOv:'inizio',lvlOv:'livello',endOv:'fine',bigOv:'tarjeta',rotate:'pausa'}[scr]||'';
-   if(id==='startBtn')ev('jugar');
+   if(id==='startBtn'){ev('jugar');ev('jugar-da-'+SRC)}
    else if(id==='lvBtn'){const m=(t.textContent||'').match(/\d+/);ev('livello-'+(m?m[0]:'1'))}
    else if(id==='againBtn')ev('gioca-ancora');
    else if(id==='cardBtn'||id==='shareBtn')ev('apre-tarjeta');
